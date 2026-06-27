@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Richard Beke | Technology Consultant</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f7f7f5;
+      --border: #e5e5e3;
+      --border-strong: #d0d0cd;
+      --text-primary: #1a1a18;
+      --text-secondary: #5a5a57;
+      --text-muted: #9a9a96;
+      --accent: #2563eb;
+      --accent-bg: #eff6ff;
+      --accent-border: #bfdbfe;
+      --radius: 8px;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text-primary); font-size: 15px; line-height: 1.7; }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.25rem 2.5rem;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      background: var(--bg);
+      z-index: 100;
+    }
+    .nav-name { font-size: 15px; font-weight: 600; }
+    .nav-links { display: flex; gap: 2rem; }
+    .nav-links a { font-size: 13px; color: var(--text-secondary); text-decoration: none; }
+    .nav-links a:hover { color: var(--text-primary); }
+
+    .hero {
+      padding: 5rem 2.5rem 4rem;
+      border-bottom: 1px solid var(--border);
+      max-width: 860px;
+    }
+    .hero-label {
+      font-size: 12px;
+      color: var(--accent);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+      font-weight: 500;
+    }
+    .hero h1 { font-size: 40px; font-weight: 600; line-height: 1.15; margin-bottom: 1rem; }
+    .hero-sub { font-size: 16px; color: var(--text-secondary); max-width: 560px; margin-bottom: 1.75rem; }
+    .hero-badges { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 2rem; }
+    .badge {
+      font-size: 12px;
+      padding: 4px 12px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      background: var(--surface);
+    }
+    .badge-accent {
+      background: var(--accent-bg);
+      color: var(--accent);
+      border-color: var(--accent-border);
+    }
+    .hero-cta { display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn-primary {
+      padding: 9px 22px;
+      background: var(--text-primary);
+      color: #ffffff;
+      border: none;
+      border-radius: var(--radius);
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+    }
+    .btn-primary:hover { background: #333330; }
+    .btn-secondary {
+      padding: 9px 22px;
+      background: transparent;
+      color: var(--text-primary);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      font-size: 14px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+    }
+    .btn-secondary:hover { background: var(--surface); }
+
+    .section {
+      padding: 3.5rem 2.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .section-label {
+      font-size: 11px;
+      color: var(--text-muted);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 2rem;
+      font-weight: 500;
+    }
+
+    .exp-item {
+      display: grid;
+      grid-template-columns: 160px 1fr;
+      gap: 2rem;
+      margin-bottom: 2.5rem;
+      padding-bottom: 2.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .exp-item:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+    .exp-date { font-size: 12px; color: var(--text-muted); margin-bottom: 4px; }
+    .exp-co { font-size: 13px; color: var(--text-secondary); font-weight: 500; }
+    .exp-role { font-size: 15px; font-weight: 600; margin-bottom: 2px; }
+    .exp-loc { font-size: 12px; color: var(--text-muted); margin-bottom: 10px; }
+    .exp-bullets { list-style: none; }
+    .exp-bullets li {
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.65;
+      padding-left: 16px;
+      position: relative;
+      margin-bottom: 5px;
+    }
+    .exp-bullets li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 10px;
+      width: 5px;
+      height: 1px;
+      background: var(--text-muted);
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+    }
+    .skill-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem;
+    }
+    .skill-cat {
+      font-size: 11px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 10px;
+      font-weight: 500;
+    }
+    .skill-list { font-size: 13px; color: var(--text-secondary); line-height: 1.9; }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 12px;
+    }
+    .proj-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+    }
+    .proj-tag {
+      font-size: 11px;
+      color: var(--accent);
+      background: var(--accent-bg);
+      border-radius: var(--radius);
+      padding: 3px 10px;
+      display: inline-block;
+      margin-bottom: 12px;
+      border: 1px solid var(--accent-border);
+    }
+    .proj-title { font-size: 15px; font-weight: 600; margin-bottom: 8px; }
+    .proj-desc { font-size: 13px; color: var(--text-secondary); line-height: 1.65; }
+
+    .contact-intro { font-size: 15px; color: var(--text-secondary); margin-bottom: 1.25rem; }
+    .contact-row { display: flex; gap: 10px; flex-wrap: wrap; }
+    .contact-chip {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 18px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      font-size: 13px;
+      color: var(--text-secondary);
+      text-decoration: none;
+      background: var(--surface);
+    }
+    .contact-chip:hover { border-color: var(--border-strong); color: var(--text-primary); }
+    .contact-chip svg { width: 15px; height: 15px; flex-shrink: 0; }
+
+    .status-dot {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #22c55e;
+      margin-right: 5px;
+    }
+
+    footer {
+      padding: 1.5rem 2.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid var(--border);
+    }
+    .footer-text { font-size: 12px; color: var(--text-muted); }
+
+    @media (max-width: 640px) {
+      nav { padding: 1rem 1.25rem; }
+      .nav-links { gap: 1rem; }
+      .hero { padding: 3rem 1.25rem 2.5rem; }
+      .hero h1 { font-size: 28px; }
+      .section { padding: 2.5rem 1.25rem; }
+      .exp-item { grid-template-columns: 1fr; gap: 0.5rem; }
+      footer { padding: 1.25rem; flex-direction: column; gap: 4px; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <span class="nav-name">Richard Beke</span>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#experience">Experience</a>
+    <a href="#projects">Projects</a>
+    <a href="#skills">Skills</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<div class="hero" id="about">
+  <div class="hero-label">Technology Consultant · Software Engineer · Researcher</div>
+  <h1>Richard Beke</h1>
+  <p class="hero-sub">CS graduate from UMass Amherst with experience across enterprise consulting, defense engineering, and data research. Incoming Technology Consultant at Ernst and Young.</p>
+  <div class="hero-badges">
+    <span class="badge badge-accent">EY Technology Consulting</span>
+    <span class="badge">SAP · Python · SQL</span>
+    <span class="badge">UMass Amherst, GPA 3.5</span>
+    <span class="badge"><span class="status-dot"></span>Open to opportunities</span>
+  </div>
+  <div class="hero-cta">
+    <a class="btn-primary" href="your-resume.pdf" download>Download resume</a>
+    <a class="btn-secondary" href="#contact">Get in touch</a>
+  </div>
+</div>
+
+<div class="section" id="experience">
+  <div class="section-label">Experience</div>
+
+  <div class="exp-item">
+    <div>
+      <div class="exp-date">Jun 2025 – Aug 2025</div>
+      <div class="exp-co">Ernst & Young</div>
+    </div>
+    <div>
+      <div class="exp-role">Technology Consulting Intern</div>
+      <div class="exp-loc">Boston, MA</div>
+      <ul class="exp-bullets">
+        <li>Designed end-to-end SAP Procure-to-Pay workflows and translated client requirements into system configuration specs for a full-scale implementation.</li>
+        <li>Executed cutover planning and SAP go-live activities across multiple workstreams, coordinating with client stakeholders to meet deployment milestones on schedule.</li>
+        <li>Resolved 172 post-launch issues during Hypercare support, triaging tickets and delivering fixes that stabilized the client environment within the support window.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="exp-item">
+    <div>
+      <div class="exp-date">Nov 2024 – May 2026</div>
+      <div class="exp-co">NomadAI</div>
+    </div>
+    <div>
+      <div class="exp-role">Vice President of Operations</div>
+      <div class="exp-loc">Remote</div>
+      <ul class="exp-bullets">
+        <li>Led cross-functional operations and product execution for an AI travel planning platform in a pre-seed startup environment.</li>
+        <li>Oversaw an AI itinerary engine that achieved ±5% budget accuracy and delivered 3 MVPs ahead of schedule.</li>
+        <li>Defined internal workflows and team processes that sustained delivery velocity across multiple concurrent product tracks.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="exp-item">
+    <div>
+      <div class="exp-date">Aug 2024 – May 2025</div>
+      <div class="exp-co">Institute of Diversity Sciences</div>
+    </div>
+    <div>
+      <div class="exp-role">Research Fellow</div>
+      <div class="exp-loc">Amherst, MA</div>
+      <ul class="exp-bullets">
+        <li>Analyzed electricity reliability and cost data across 78 Nigerian market clusters using Python, Pandas, and Matplotlib.</li>
+        <li>Evaluated the cost-effectiveness and sustainability of energy projects through statistical analysis and reporting.</li>
+        <li>Coordinated with researchers across 6 universities to share findings and support interdisciplinary collaboration.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="exp-item">
+    <div>
+      <div class="exp-date">Jun 2022 – Aug 2024</div>
+      <div class="exp-co">Draper Laboratory</div>
+    </div>
+    <div>
+      <div class="exp-role">Undergraduate Software Engineer</div>
+      <div class="exp-loc">Cambridge, MA</div>
+      <ul class="exp-bullets">
+        <li>Improved the UI of the Draper Simulation Framework using Qt Creator, enhancing usability and workflow efficiency.</li>
+        <li>Developed simulation components in Linux using CIGI HEMU3 scripting for GenesisIG and GenesisSN environments.</li>
+        <li>Built an automobile model in MATLAB/Simulink for a multi-display NVIDIA Mosaic setup.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="section" id="projects">
+  <div class="section-label">Projects</div>
+  <div class="projects-grid">
+
+    <div class="proj-card">
+      <span class="proj-tag">Honors Thesis</span>
+      <div class="proj-title">Multi-Stakeholder Perception Modeling</div>
+      <p class="proj-desc">Modeled how traders, customers, and residents perceive electricity infrastructure differently across 72 Nigerian markets. Applied Ridge regression, Kruskal-Wallis, and Mann-Whitney U tests across 30,000+ survey responses. Findings carry direct implications for energy access policy design in underserved markets.</p>
+    </div>
+
+    <div class="proj-card">
+      <span class="proj-tag">Full-Stack · Agile</span>
+      <div class="proj-title">Yum.FM</div>
+      <p class="proj-desc">React Native restaurant recommendation app using MongoDB, Firebase, and OpenAI Vision/API to process menu images and generate dietary-based suggestions. Built on a 6-member Agile team across alpha, beta, and 1.0 releases, reducing crashes by 30%.</p>
+    </div>
+
+  </div>
+</div>
+
+<div class="section" id="skills">
+  <div class="section-label">Skills</div>
+  <div class="skills-grid">
+    <div class="skill-card">
+      <div class="skill-cat">Languages</div>
+      <div class="skill-list">Python<br>C / C++<br>JavaScript<br>TypeScript<br>MATLAB</div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-cat">Consulting & ERP</div>
+      <div class="skill-list">SAP<br>Procure-to-Pay<br>Go-Live Execution<br>Hypercare Support</div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-cat">Data & Analysis</div>
+      <div class="skill-list">SQL<br>Pandas<br>Matplotlib<br>Excel<br>Ridge Regression</div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-cat">Engineering & Tools</div>
+      <div class="skill-list">React<br>MongoDB<br>Firebase<br>Linux<br>Git · Simulink</div>
+    </div>
+  </div>
+</div>
+
+<div class="section" id="contact">
+  <div class="section-label">Contact</div>
+  <p class="contact-intro">Based in Lynn, MA. Open to consulting, analytics, and technical roles.</p>
+  <div class="contact-row">
+    <a class="contact-chip" href="mailto:richardbeke2003@gmail.com">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 7 10-7"/></svg>
+      richardbeke2003@gmail.com
+    </a>
+    <a class="contact-chip" href="https://linkedin.com/in/richard-beke/" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="3"/><path d="M7 10v7M7 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/></svg>
+      LinkedIn
+    </a>
+    <a class="contact-chip" href="tel:6175950294">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>
+      617-595-0294
+    </a>
+  </div>
+</div>
+
+<footer>
+  <span class="footer-text">Richard Beke · 2026</span>
+  <span class="footer-text">CS + Business · UMass Amherst</span>
+</footer>
+
+</body>
+</html>
