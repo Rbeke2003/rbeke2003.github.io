@@ -142,17 +142,11 @@
     }
     .btn-secondary:hover { background: var(--surface); }
     .hero-avatar {
-      width: 160px;
-      height: 160px;
+      width: 180px;
+      height: 180px;
       border-radius: 50%;
-      background: linear-gradient(135deg, #1e293b 0%, #2563eb 100%);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 52px;
-      font-weight: 600;
-      color: #fff;
-      letter-spacing: -1px;
+      object-fit: cover;
+      object-position: center 32%;
       flex-shrink: 0;
       border: 4px solid var(--bg);
       box-shadow: 0 0 0 1px var(--border);
@@ -165,10 +159,25 @@
     .hero-stat-val { font-size: 22px; font-weight: 600; color: var(--text-primary); }
     .hero-stat-label { font-size: 11px; color: var(--text-muted); margin-top: 1px; }
     @media (max-width: 640px) {
-      .hero-inner { grid-template-columns: 1fr; padding: 3rem 1.25rem 2.5rem; }
-      .hero-avatar { display: none; }
-      .hero h1 { font-size: 28px; }
-      .hero-stats { gap: 1.25rem; }
+      .hero-inner {
+        grid-template-columns: 1fr;
+        padding: 2.5rem 1.25rem;
+        gap: 1.5rem;
+      }
+      .hero-avatar {
+        display: block;
+        width: 130px;
+        height: 130px;
+        object-fit: cover;
+        object-position: center 32%;
+        order: -1;
+      }
+      .hero h1 {
+        font-size: 28px;
+      }
+      .hero-stats {
+        gap: 1.25rem;
+      }
     }
 
     .section {
@@ -299,7 +308,6 @@
     @media (max-width: 640px) {
       nav { padding: 1rem 1.25rem; }
       .nav-links { gap: 1rem; }
-      .hero { padding: 3rem 1.25rem 2.5rem; }
       .hero h1 { font-size: 28px; }
       .section { padding: 2.5rem 1.25rem; }
       .exp-item { grid-template-columns: 1fr; gap: 0.5rem; }
@@ -357,7 +365,11 @@
         <a class="btn-secondary" href="#contact">Get in touch</a>
       </div>
     </div>
-    <div class="hero-avatar">RB</div>
+    <img
+      src="profile.jpg"
+      alt="Richard Beke"
+      class="hero-avatar"
+      />
   </div>
   <script>
     const phrases = [
